@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गणेश उत्सव की शुभकामनाएँ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Styles (CSS) --- */
+        body {
+            font-family: 'Laila', sans-serif;
+            background: radial-gradient(circle, #ffecd1 0%, #ff9a00 100%);
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23c77e00" fill-opacity="0.15"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            /* विज्ञापन के लिए नीचे जगह छोड़ें ताकि कंटेंट न छिपे */
+            padding: 20px 20px 80px 20px; 
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 248, 225, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(128, 64, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid #FFD700;
+            position: relative;
+            z-index: 10;
+        }
+
+        #ganesh-image {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+        }
+
+        h1 { color: #D83A56; margin-bottom: 20px; font-size: 2.2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.1); }
+        #wish-message-container { display: none; margin-bottom: 25px; }
+        #wish-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #C70039;
+            line-height: 1.4;
+            animation: popIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .sender-name { color: #FF5733; font-weight: bold; display: block; margin-top: 10px; }
+        .form-container { margin-top: 20px; }
+        label { display: block; margin-bottom: 10px; font-size: 1.2rem; color: #583101; font-weight: 500; }
+        
+        #name-input {
+            width: calc(100% - 24px); padding: 12px; border: 2px solid #FFDAB9; border-radius: 10px; font-size: 1rem;
+            font-family: 'Laila', sans-serif; margin-bottom: 20px; transition: all 0.3s;
+        }
+        #name-input:focus { outline: none; border-color: #FF5733; box-shadow: 0 0 10px rgba(255, 87, 51, 0.3); }
+        
+        #generate-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E); color: white; padding: 12px 25px; border: none;
+            border-radius: 50px; font-size: 1.2rem; font-weight: 700; font-family: 'Laila', sans-serif; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); display: inline-flex;
+            align-items: center; justify-content: center; gap: 10px;
+        }
+        
+        #generate-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6); }
+        #generate-btn svg { width: 24px; height: 24px; }
+
+        #link-container { display: none; margin-top: 25px; background: #fff3e0; padding: 15px; border-radius: 10px; }
+        #generated-link { width: calc(100% - 24px); padding: 10px; border: 1px solid #ffcc80; color: #333; background-color: #ffffff; }
+        #copy-btn { background-color: #4CAF50; color: white; padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1); } }
+        
+        /* --- विज्ञापन के लिए CSS (Fixed Position) --- */
+        .ad-container {
+            position: fixed; /* विज्ञापन को स्क्रीन पर फिक्स करने के लिए */
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* विज्ञापन को सबसे ऊपर रखने के लिए */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="wish-message-container"><p id="wish-text"></p></div>
+        <img src="Ganesh.gif" alt="Animated Ganesh Ji" id="ganesh-image">
+        <h1 id="main-heading">गणेश उत्सव की शुभकामनाएँ</h1>
+        <div class="form-container">
+            <label for="name-input">अपना नाम यहाँ लिखें:</label>
+            <input type="text" id="name-input" placeholder="जैसे: राहुल">
+            <button id="generate-btn">
+                <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.6C8.75 21.41 10.37 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2ZM12.04 20.13C10.56 20.13 9.13 19.72 7.89 19L7.54 18.8L3.8 19.85L4.87 16.22L4.66 15.86C3.75 14.5 3.3 12.98 3.3 11.91C3.3 7.16 7.23 3.23 12.04 3.23C16.84 3.23 20.78 7.16 20.78 11.91C20.78 16.66 16.84 20.13 12.04 20.13ZM17.48 14.54C17.22 14.41 16.1 13.88 15.84 13.78C15.58 13.68 15.4 13.63 15.22 13.88C15.04 14.13 14.53 14.73 14.35 14.93C14.18 15.13 14.01 15.15 13.75 15.03C13.49 14.9 12.62 14.6 11.57 13.68C10.74 12.95 10.18 12.08 10.03 11.83C9.88 11.58 10.02 11.45 10.14 11.33C10.25 11.21 10.39 11.02 10.54 10.84C10.69 10.66 10.74 10.53 10.87 10.28C10.99 10.03 10.94 9.8 10.87 9.68C10.79 9.55 10.28 8.28 10.06 7.75C9.84 7.23 9.61 7.29 9.44 7.29H9.01C8.78 7.29 8.5 7.39 8.27 7.64C8.04 7.89 7.42 8.44 7.42 9.68C7.42 10.91 8.3 12.11 8.42 12.28C8.55 12.46 10.25 15.01 12.8 16.23C15.34 17.45 15.34 16.95 15.84 16.9C16.34 16.85 17.22 16.3 17.43 15.65C17.63 14.99 17.63 14.66 17.48 14.54Z"></path></svg>
+                WhatsApp पर शेयर करें
+            </button>
+        </div>
+        <div id="link-container">
+            <p>इस लिंक को कॉपी करके भेजें:</p>
+            <input type="text" id="generated-link" readonly>
+            <button id="copy-btn">लिंक कॉपी करें</button>
+        </div>
+    </div>
+
+    <!-- ===== विज्ञापन का कोड यहाँ डाला गया है ===== -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '6d04614c7d7c0d518b867ab7b7371134',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/6d04614c7d7c0d518b867ab7b7371134/invoke.js"></script>
+    </div>
+    <!-- ============================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function launchFireworks() {
+            var duration = 6 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 150 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.4, 0.6), y: Math.random() - 0.3 } }));
+            }, 200);
+        }
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+            if (senderName) {
+                const decodedName = decodeURIComponent(senderName);
+                document.getElementById('main-heading').style.display = 'none';
+                const wishText = document.getElementById('wish-text');
+                wishText.innerHTML = `Happy Ganesh Utsav<span class="sender-name">From: ${decodedName}</span>`;
+                document.getElementById('wish-message-container').style.display = 'block';
+                launchFireworks();
+            }
+        };
+
+        const generateBtn = document.getElementById('generate-btn');
+        const nameInput = document.getElementById('name-input');
+        const linkContainer = document.getElementById('link-container');
+        const generatedLinkInput = document.getElementById('generated-link');
+        const copyBtn = document.getElementById('copy-btn');
+
+        generateBtn.addEventListener('click', async function() {
+            const name = nameInput.value.trim();
+            if (name === '') { alert('कृपया अपना नाम दर्ज करें!'); return; }
+            const baseUrl = window.location.href.split('?')[0];
+            const newLink = `${baseUrl}?from=${encodeURIComponent(name)}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'गणेश उत्सव की शुभकामनाएँ!',
+                        text: `${name} ने आपको गणेश उत्सव की विशेष शुभकामनाएँ भेजी हैं!`,
+                        url: newLink
+                    });
+                } catch (error) {
+                    console.error('शेयर करने में त्रुटि:', error);
+                    generatedLinkInput.value = newLink;
+                    linkContainer.style.display = 'block';
+                }
+            } else {
+                generatedLinkInput.value = newLink;
+                linkContainer.style.display = 'block';
+            }
+        });
+
+        copyBtn.addEventListener('click', function() {
+            generatedLinkInput.select();
+            document.execCommand('copy');
+            copyBtn.textContent = 'कॉपी हो गया!';
+            setTimeout(() => { copyBtn.textContent = 'लिंक कॉपी करें'; }, 2000);
+        });
+    </script>
+</body>
+</html>
